@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bookify - Online Book Store</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #4e73df;
+            --secondary-color: #1cc88a;
+            --accent-color: #e74a3b;
+            --light-color: #f8f9fc;
+            --dark-color: #5a5c69;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light-color);
+            overflow-x: hidden;
+        }
+        
+        /* Authentication Screens */
+        .auth-container {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 2rem;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+            margin-top: 5vh;
+            margin-bottom: 5vh;
+        }
+        
+        .auth-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .auth-header img {
+            height: 4rem;
+            margin-bottom: 1rem;
+        }
+        
+        .auth-header h2 {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        
+        .form-control {
+            padding: 0.75rem 1rem;
+            border-radius: 0.35rem;
+            margin-bottom: 1rem;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(78, 115, 223, 0.25);
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            padding: 0.75rem;
+            font-weight: 600;
+            border-radius: 0.35rem;
+        }
+        
+        .btn-primary:hover {
+            background-color: #2e59d9;
+            border-color: #2653d4;
+        }
+        
+        .auth-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: var(--dark-color);
+        }
+        
+        .auth-footer a {
+            color: var(--primary-color);
+            font-weight: 500;
+            text-decoration: none;
+        }
+        
+        /* Dashboard Styles */
+        
+        /* Top Navigation */
+        #top-nav {
+            background-color: white;
+            box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+            height: 4.375rem;
+            z-index: 100;
+        }
+        
+        #sidebarToggle {
+            color: var(--dark-color);
+            cursor: pointer;
+        }
+        
+        .navbar-brand img {
+            height: 2rem;
+        }
+        
+        .user-dropdown .dropdown-toggle {
+            color: var(--dark-color);
+            font-weight: 500;
+        }
+        
+        .user-dropdown .dropdown-menu {
+            border: none;
+            box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+        }
+        
+        /* Sidebar */
+        #sidebar {
+            width: 14rem;
+            height: 100vh;
+            background: linear-gradient(180deg, var(--primary-color) 10%, #224abe 100%);
+            color: white;
+            position: fixed;
+            transition: all 0.3s;
+            z-index: 99;
+        }
+        
+        .sidebar-brand {
+            height: 4.375rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .sidebar-brand i {
+            margin-right: 0.5rem;
+        }
+        
+        .sidebar-divider {
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            margin: 1rem 0;
+        }
+        
+        .nav-item .nav-link {
+            color: rgba(255, 255, 255, 0.8);
+            padding: 1rem;
+            margin: 0.25rem 0;
+            font-weight: 500;
+            border-radius: 0.35rem;
+        }
+        
+        .nav-item .nav-link i {
+            margin-right: 0.5rem;
+        }
+        
+        .nav-item .nav-link:hover {
+            color: white;
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .nav-item .nav-link.active {
+            color: white;
+            background-color: rgba(255, 255, 255, 0.2);
+            font-weight: 600;
+        }
+        
+        /* Main Content */
+        #content {
+            margin-left: 14rem;
+            width: calc(100% - 14rem);
+            min-height: calc(100vh - 4.375rem);
+            margin-top: 4.375rem;
+            padding: 1.5rem;
+            transition: all 0.3s;
+        }
+        
+        /* Dashboard Cards */
+        .card {
+            border: none;
+            border-radius: 0.35rem;
+            box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.1);
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-header {
+            background-color: transparent;
+            border-bottom: 1px solid rgba(142, 142, 142, 0.1);
+            font-weight: 600;
+            padding: 1rem 1.35rem;
+        }
+        
+        .stat-card {
+            color: white;
+            border-left: 0.25rem solid;
+        }
+        
+        .stat-card.primary {
+            background-color: var(--primary-color);
+            border-left-color: var(--primary-color);
+        }
+        
+        .stat-card.success {
+            background-color: var(--secondary-color);
+            border-left-color: var(--secondary-color);
+        }
+        
+        .stat-card.warning {
+            background-color: #f6c23e;
+            border-left-color: #f6c23e;
+        }
+        
+        .stat-card.danger {
+            background-color: var(--accent-color);
+            border-left-color: var(--accent-color);
+        }
+        
+        .stat-card .card-icon {
+            font-size: 2rem;
+            opacity: 0.5;
+        }
+        
+        .stat-card .card-text {
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            opacity: 0.8;
+        }
+        
+        .stat-card .card-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        /* Book Cards */
+        .book-card {
+            transition: all 0.3s;
+            border-radius: 0.5rem;
+            overflow: hidden;
+        }
+        
+        .book-card:hover {
+            box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.1);
+        }
+        
+        .book-img-container {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .book-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+        
+        .book-card:hover .book-img-container img {
+            transform: scale(1.05);
+        }
+        
+        .book-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .book-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--dark-color);
+        }
+        
+        .book-author {
+            font-size: 0.875rem;
+            color: #858796;
+            margin-bottom: 0.75rem;
+        }
+        
+        .book-price {
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        
+        .book-old-price {
+            text-decoration: line-through;
+            color: #b7b7b7;
+            font-size: 0.875rem;
+            margin-left: 0.5rem;
+        }
+        
+        /* Footer */
+        .footer {
+            padding: 1.5rem;
+            background-color: white;
+            border-top: 1px solid #e3e6f0;
+        }
+        
+        /* Responsive Adjustments */
+        @media (max-width: 992px) {
+            #sidebar {
+                margin-left: -14rem;
+            }
+            
+            #sidebar.active {
+                margin-left: 0;
+            }
+            
+            #content {
+                width: 100%;
+                margin-left: 0;
+            }
+            
+            #content.active {
+                width: calc(100% - 14rem);
+                margin-left: 14rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .auth-container {
+                margin-top: 2vh;
+                margin-bottom: 2vh;
+                padding: 1.5rem;
+            }
+            
+            .stat-card .card-icon {
+                font-size: 1.5rem;
+            }
+            
+            .stat-card .card-number {
+                font-size: 1.25rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .auth-container {
+                border-radius: 0;
+                box-shadow: none;
+                margin-top: 0;
+                margin-bottom: 0;
+                min-height: 100vh;
+            }
+            
+            #top-nav {
+                padding-left: 0.5rem;
+                padding-right: 0.5rem;
+            }
+            
+            #content {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Authentication Screens Container -->
+    <div id="auth-container" class="container">
+        <!-- Login Form (shown by default) -->
+        <div id="login-form">
+            <div class="auth-container">
+                <div class="auth-header">
+                    <img src="https://placehold.co/150x50" alt="Bookify logo featuring an open book with a stylized bookmark">
+                    <h2>Welcome Back!</h2>
+                    <p class="text-muted">Please login to continue</p>
+                </div>
+                
+                <form id="loginForm">
+                    <div class="mb-3">
+                        <input type="email" class="form-control" id="loginEmail" placeholder="Email Address" required>
+                    </div>
+                    <div class="mb-3">
+                        <input type="password" class="form-control" id="loginPassword" placeholder="Password" required>
+                    </div>
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" id="rememberMe">
+                        <label class="form-check-label" for="rememberMe">Remember me</label>
+                        <a href="#" class="float-end text-decoration-none">Forgot Password?</a>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Login</button>
+                </form>
+                
+                <div class="auth-footer mt-3">
+                    <p>Don't have an account? <a href="#" onclick="showSignup()">Create one</a></p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Signup Form (hidden by default) -->
+        <div id="signup-form" style="display: none;">
+            <div class="auth-container">
+                <div class="auth-header">
+                    <img src="https://placehold.co/150x50" alt="Bookify logo featuring an open book with a stylized bookmark">
+                    <h2>Create an Account</h2>
+                    <p class="text-muted">Start your book management journey</p>
+                </div>
+                
+                <form id="signupForm">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <input type="text" class="form-control" id="firstName" placeholder="First Name" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <input type="text" class="form-control" id="lastName" placeholder="Last Name" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <input type="email" class="form-control" id="signupEmail" placeholder="Email Address" required>
+                    </div>
+                    <div class="mb-3">
+                        <input type="password" class="form-control" id="signupPassword" placeholder="Password" required>
+                    </div>
+                    <div class="mb-3">
+                        <input type="password" class="form-control" id="confirmPassword" placeholder="Confirm Password" required>
+                    </div>
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" id="agreeTerms" required>
+                        <label class="form-check-label" for="agreeTerms">I agree to the <a href="#" class="text-decoration-none">Terms and Conditions</a></label>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Create Account</button>
+                </form>
+                
+                <div class="auth-footer mt-3">
+                    <p>Already have an account? <a href="#" onclick="showLogin()">Login here</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Dashboard Container (hidden by default) -->
+    <div id="dashboard-container" style="display: none;">
+        <!-- Top Navigation -->
+        <nav id="top-nav" class="navbar navbar-expand navbar-light bg-white topbar static-top shadow">
+            <div class="container-fluid">
+                <!-- Sidebar Toggle (Topbar) -->
+                <button id="sidebarToggle" class="btn btn-link d-md-none rounded-circle me-3">
+                    <i class="fa fa-bars"></i>
+                </button>
+                
+                <!-- Topbar Brand -->
+                <a class="navbar-brand d-none d-md-block" href="#">
+                    <img src="https://placehold.co/150x50" alt="Bookify logo featuring an open book with a stylized bookmark">
+                </a>
+                
+                <!-- Topbar Navbar -->
+                <ul class="navbar-nav ms-auto">
+                    <!-- Nav Item - Search Dropdown (Visible Only XS) -->
+                    <li class="nav-item dropdown no-arrow d-sm-none">
+                        <a class="nav-link dropdown-toggle" href="#" id="searchDropdown">
+                            <i class="fas fa-search fa-fw"></i>
+                        </a>
+                    </li>
+                    
+                    <!-- Nav Item - User Information -->
+                    <li class="nav-item dropdown no-arrow">
+                        <a class="nav-link dropdown-toggle user-dropdown" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
+                            <span class="me-2 d-none d-lg-inline text-gray-600">Admin User</span>
+                            <img class="img-profile rounded-circle" src="https://placehold.co/40x40" alt="Profile picture of admin user showing a professional headshot">
+                        </a>
+                        <!-- Dropdown - User Information -->
+                        <div class="dropdown-menu dropdown-menu-end shadow">
+                            <a class="dropdown-item" href="#">
+                                <i class="fas fa-user fa-sm fa-fw me-2 text-gray-400"></i>
+                                Profile
+                            </a>
+                            <a class="dropdown-item" href="#">
+                                <i class="fas fa-cogs fa-sm fa-fw me-2 text-gray-400"></i>
+                                Settings
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href="#" onclick="logout()">
+                                <i class="fas fa-sign-out-alt fa-sm fa-fw me-2 text-gray-400"></i>
+                                Logout
+                            </a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+        
+        <!-- Sidebar -->
+        <div id="sidebar" class="shadow">
+            <!-- Sidebar Brand -->
+            <div class="sidebar-brand d-flex align-items-center justify-content-center">
+                <i class="fas fa-book-open me-2"></i>
+                <span>Bookify</span>
+            </div>
+            
+            <!-- Divider -->
+            <hr class="sidebar-divider">
+            
+            <!-- Nav Items -->
+            <div class="sidebar-nav">
+                <ul class="nav flex-column">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">
+                            <i class="fas fa-fw fa-tachometer-alt"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">
+                            <i class="fas fa-fw fa-book"></i>
+                            <span>Books</span>
+                        </a>
+                    </li>
+                    
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">
+                            <i class="fas fa-fw fa-users"></i>
+                            <span>Customers</span>
+                        </a>
+                    </li>
+                    
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">
+                            <i class="fas fa-fw fa-shopping-cart"></i>
+                            <span>Orders</span>
+                        </a>
+                    </li>
+                    
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">
+                            <i class="fas fa-fw fa-chart-bar"></i>
+                            <span>Reports</span>
+                        </a>
+                    </li>
+                    
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">
+                            <i class="fas fa-fw fa-tags"></i>
+                            <span>Categories</span>
+                        </a>
+                    </li>
+                    
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">
+                            <i class="fas fa-fw fa-user-shield"></i>
+                            <span>Administrators</span>
+                        </a>
+                    </li>
+                    
+                    <!-- Divider -->
+                    <hr class="sidebar-divider d-none d-md-block">
+                    
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">
+                            <i class="fas fa-fw fa-cog"></i>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div id="content">
+            <!-- Page Heading -->
+            <div class="d-sm-flex align-items-center justify-content-between mb-4">
+                <h1 class="h3 mb-0 text-gray-800">Dashboard</h1>
+                <a href="#" class="d-none d-sm-inline-block btn btn-sm btn-primary shadow-sm">
+                    <i class="fas fa-download fa-sm text-white-50"></i> Generate Report
+                </a>
+            </div>
+            
+            <!-- Stats Cards -->
+            <div class="row">
+                <!-- Total Books Card -->
+                <div class="col-xl-3 col-md-6 mb-4">
+                    <div class="card stat-card primary h-100 py-2">
+                        <div class="card-body">
+                            <div class="row no-gutters align-items-center">
+                                <div class="col me-2">
+                                    <div class="text-xs font-weight-bold text-white text-uppercase mb-1">
+                                        Total Books</div>
+                                    <div class="h5 mb-0 font-weight-bold text-white">1,254</div>
+                                </div>
+                                <div class="col-auto">
+                                    <i class="fas fa-book fa-2x text-white"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Total Orders Card -->
+                <div class="col-xl-3 col-md-6 mb-4">
+                    <div class="card stat-card success h-100 py-2">
+                        <div class="card-body">
+                            <div class="row no-gutters align-items-center">
+                                <div class="col me-2">
+                                    <div class="text-xs font-weight-bold text-white text-uppercase mb-1">
+                                        Total Orders</div>
+                                    <div class="h5 mb-0 font-weight-bold text-white">352</div>
+                                </div>
+                                <div class="col-auto">
+                                    <i class="fas fa-shopping-cart fa-2x text-white"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Revenue Card -->
+                <div class="col-xl-3 col-md-6 mb-4">
+                    <div class="card stat-card warning h-100 py-2">
+                        <div class="card-body">
+                            <div class="row no-gutters align-items-center">
+                                <div class="col me-2">
+                                    <div class="text-xs font-weight-bold text-white text-uppercase mb-1">
+                                        Revenue</div>
+                                    <div class="h5 mb-0 font-weight-bold text-white">$12,489</div>
+                                </div>
+                                <div class="col-auto">
+                                    <i class="fas fa-dollar-sign fa-2x text-white"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Customers Card -->
+                <div class="col-xl-3 col-md-6 mb-4">
+                    <div class="card stat-card danger h-100 py-2">
+                        <div class="card-body">
+                            <div class="row no-gutters align-items-center">
+                                <div class="col me-2">
+                                    <div class="text-xs font-weight-bold text-white text-uppercase mb-1">
+                                        Customers</div>
+                                    <div class="h5 mb-0 font-weight-bold text-white">1,023</div>
+                                </div>
+                                <div class="col-auto">
+                                    <i class="fas fa-users fa-2x text-white"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Books Section -->
+            <div class="card shadow mb-4">
+                <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                    <h6 class="m-0 font-weight-bold text-primary">Latest Books</h6>
+                    <div class="dropdown no-arrow">
+                        <a class="dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-ellipsis-v fa-sm fa-fw text-gray-400"></i>
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-end shadow">
+                            <a class="dropdown-item" href="#">View All Books</a>
+                            <a class="dropdown-item" href="#">Add New Book</a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href="#">Export Data</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <!-- Book 1 -->
+                        <div class="col-lg-3 col-md-6 mb-4">
+                            <div class="card book-card h-100">
+                                <div class="book-img-container">
+                                    <img src="https://placehold.co/300x450" alt="Cover of 'The Silent Echo' showing a misty mountain landscape at dawn">
+                                    <div class="book-badge">Bestseller</div>
+                                </div>
+                                <div class="card-body">
+                                    <h5 class="book-title">The Silent Echo</h5>
+                                    <p class="book-author">By Jane Doe</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <span class="book-price">$24.99</span>
+                                            <span class="book-old-price">$29.99</span>
+                                        </div>
+                                        <button class="btn btn-sm btn-outline-primary">View</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Book 2 -->
+                        <div class="col-lg-3 col-md-6 mb-4">
+                            <div class="card book-card h-100">
+                                <div class="book-img-container">
+                                    <img src="https://placehold.co/300x450" alt="Cover of 'Cosmic Journey' featuring a colorful nebula with planets">
+                                </div>
+                                <div class="card-body">
+                                    <h5 class="book-title">Cosmic Journey</h5>
+                                    <p class="book-author">By John Smith</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <span class="book-price">$19.99</span>
+                                        </div>
+                                        <button class="btn btn-sm btn-outline-primary">View</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Book 3 -->
+                        <div class="col-lg-3 col-md-6 mb-4">
+                            <div class="card book-card h-100">
+                                <div class="book-img-container">
+                                    <img src="https://placehold.co/300x450" alt="Cover of 'Urban Legends' showing a dark city alley with mysterious figure">
+                                    <div class="book-badge">New</div>
+                                </div>
+                                <div class="card-body">
+                                    <h5 class="book-title">Urban Legends</h5>
+                                    <p class="book-author">By Alex Johnson</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <span class="book-price">$22.99</span>
+                                        </div>
+                                        <button class="btn btn-sm btn-outline-primary">View</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Book 4 -->
+                        <div class="col-lg-3 col-md-6 mb-4">
+                            <div class="card book-card h-100">
+                                <div class="book-img-container">
+                                    <img src="https://placehold.co/300x450" alt="Cover of 'The Chef's Secret' featuring a rustic kitchen with fresh ingredients">
+                                </div>
+                                <div class="card-body">
+                                    <h5 class="book-title">The Chef's Secret</h5>
+                                    <p class="book-author">By Maria Garcia</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <span class="book-price">$27.99</span>
+                                            <span class="book-old-price">$34.99</span>
+                                        </div>
+                                        <button class="btn btn-sm btn-outline-primary">View</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Recent Orders and Stats -->
+            <div class="row">
+                <!-- Recent Orders -->
+                <div class="col-lg-8 mb-4">
+                    <div class="card shadow">
+                        <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                            <h6 class="m-0 font-weight-bold text-primary">Recent Orders</h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th>Order #</th>
+                                            <th>Customer</th>
+                                            <th>Status</th>
+                                            <th>Amount</th>
+                                            <th>Date</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>ORD-1001</td>
+                                            <td>Sarah Johnson</td>
+                                            <td><span class="badge bg-success">Completed</span></td>
+                                            <td>$129.95</td>
+                                            <td>Jun 12, 2023</td>
+                                            <td><a href="#" class="btn btn-sm btn-outline-primary">View</a></td>
+                                        </tr>
+                                        <tr>
+                                            <td>ORD-1002</td>
+                                            <td>Michael Brown</td>
+                                            <td><span class="badge bg-warning">Processing</span></td>
+                                            <td>$59.97</td>
+                                            <td>Jun 11, 2023</td>
+                                            <td><a href="#" class="btn btn-sm btn-outline-primary">View</a></td>
+                                        </tr>
+                                        <tr>
+                                            <td>ORD-1003</td>
+                                            <td>Emily Davis</td>
+                                            <td><span class="badge bg-info">Shipped</span></td>
+                                            <td>$72.50</td>
+                                            <td>Jun 10, 2023</td>
+                                            <td><a href="#" class="btn btn-sm btn-outline-primary">View</a></td>
+                                        </tr>
+                                        <tr>
+                                            <td>ORD-1004</td>
+                                            <td>Robert Wilson</td>
+                                            <td><span class="badge bg-danger">Cancelled</span></td>
+                                            <td>$48.99</td>
+                                            <td>Jun 9, 2023</td>
+                                            <td><a href="#" class="btn btn-sm btn-outline-primary">View</a></td>
+                                        </tr>
+                                        <tr>
+                                            <td>ORD-1005</td>
+                                            <td>Lisa Miller</td>
+                                            <td><span class="badge bg-success">Completed</span></td>
+                                            <td>$103.45</td>
+                                            <td>Jun 8, 2023</td>
+                                            <td><a href="#" class="btn btn-sm btn-outline-primary">View</a></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Stats -->
+                <div class="col-lg-4 mb-4">
+                    <div class="card shadow">
+                        <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                            <h6 class="m-0 font-weight-bold text-primary">Revenue Sources</h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-pie pt-4 pb-2">
+                                <img src="https://placehold.co/300x200" alt="Pie chart showing revenue sources distribution by category" style="width: 100%; height: auto;">
+                            </div>
+                            <div class="mt-4 text-center small">
+                                <span class="me-2">
+                                    <i class="fas fa-circle text-primary"></i> Fiction
+                                </span>
+                                <span class="me-2">
+                                    <i class="fas fa-circle text-success"></i> Non-Fiction
+                                </span>
+                                <span class="me-2">
+                                    <i class="fas fa-circle text-info"></i> Children
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Footer -->
+            <footer class="footer">
+                <div class="container-fluid">
+                    <div class="d-sm-flex align-items-center justify-content-between">
+                        <span class="text-muted">© 2023 Bookify - All Rights Reserved</span>
+                        <ul class="list-inline">
+                            <li class="list-inline-item"><a href="#" class="text-decoration-none">Privacy Policy</a></li>
+                            <li class="list-inline-item"><a href="#" class="text-decoration-none">Terms</a></li>
+                            <li class="list-inline-item"><a href="#" class="text-decoration-none">Help</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+    
+    <!-- Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Function to toggle between login and signup forms
+        function showSignup() {
+            document.getElementById('login-form').style.display = 'none';
+            document.getElementById('signup-form').style.display = 'block';
+        }
+        
+        function showLogin() {
+            document.getElementById('signup-form').style.display = 'none';
+            document.getElementById('login-form').style.display = 'block';
+        }
+        
+        // Function to handle successful login/signup
+        function login() {
+            document.getElementById('auth-container').style.display = 'none';
+            document.getElementById('dashboard-container').style.display = 'block';
+        }
+        
+        function logout() {
+            document.getElementById('dashboard-container').style.display = 'none';
+            document.getElementById('auth-container').style.display = 'block';
+            showLogin();
+        }
+        
+        // Form submission handlers
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Here you would typically validate and send to server
+            // For demo, we'll just log in
+            login();
+        });
+        
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Here you would typically validate and send to server
+            // For demo, we'll just log in
+            login();
+        });
+        
+        // Sidebar toggle for mobile
+        document.getElementById('sidebarToggle').addEventListener('click', function() {
+            document.getElementById('sidebar').classList.toggle('active');
+            document.getElementById('content').classList.toggle('active');
+        });
+    </script>
+</body>
+</html>
